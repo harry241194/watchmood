@@ -17,20 +17,10 @@
   }
 
   body {
-    background-color: #080808;
-    color: #f0ece4;
+    background: linear-gradient(135deg, #FFFFFF 0%, #F8F9FA 100%);
+    color: #202124;
     font-family: 'DM Sans', sans-serif;
-  }
-
-  /* Film grain overlay */
-  body::before {
-    content: '';
-    position: fixed;
-    inset: 0;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
-    pointer-events: none;
-    z-index: 999;
-    opacity: 0.35;
+    min-height: 100vh;
   }
 
   textarea {
@@ -38,24 +28,42 @@
   }
 
   ::selection {
-    background: rgba(201, 168, 76, 0.25);
-    color: #f0ece4;
+    background: rgba(74, 144, 226, 0.2);
+    color: #202124;
   }
 
   ::-webkit-scrollbar {
-    width: 4px;
+    width: 8px;
   }
 
   ::-webkit-scrollbar-track {
-    background: #080808;
+    background: transparent;
   }
 
   ::-webkit-scrollbar-thumb {
-    background: #2a2a2a;
-    border-radius: 2px;
+    background: rgba(74, 144, 226, 0.3);
+    border-radius: 4px;
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    background: #7a6330;
+    background: rgba(74, 144, 226, 0.6);
+  }
+}
+
+@layer components {
+  .glass {
+    @apply bg-white/80 backdrop-blur-md border border-white/20 shadow-lg;
+  }
+
+  .glass-sm {
+    @apply bg-white/70 backdrop-blur-sm border border-white/20;
+  }
+
+  .button-primary {
+    @apply bg-google-blue hover:bg-blue-600 text-white font-medium px-6 py-2 rounded-full transition-all duration-300 hover:shadow-lg active:scale-95;
+  }
+
+  .button-secondary {
+    @apply bg-light-surface hover:bg-light-border text-dark-text font-medium px-6 py-2 rounded-full transition-all duration-300 hover:shadow-md;
   }
 }

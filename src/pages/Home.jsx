@@ -3,7 +3,7 @@ import { MicButton } from '@/components/MicButton'
 import { FilterBar } from '@/components/FilterBar'
 import { RecommendationCard } from '@/components/RecommendationCard'
 import { useSpeech } from '@/hooks/useSpeech'
-import { Loader } from 'lucide-react'
+import { Sparkles } from 'lucide-react'
 
 export function Home({ onSave }) {
   const [mood, setMood] = useState('')
@@ -31,7 +31,8 @@ export function Home({ onSave }) {
     setHasResult(false)
 
     try {
-      const res = await fetch('/api/recommend', {
+      const endpoint = '/.netlify/functions/recommend'
+      const res = await fetch(endpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ mood: mood.trim(), filter }),
@@ -62,101 +63,110 @@ export function Home({ onSave }) {
   }
 
   return (
-    <div className="max-w-2xl mx-auto px-4 py-16">
-      {/* Hero */}
-      <div className="text-center mb-16 animate-fade-up">
-        <p className="font-mono text-xs text-gold tracking-[0.4em] uppercase mb-4">WatchMood</p>
-        <h1 className="font-display text-5xl md:text-6xl text-cream mb-4 leading-none">
-          What's your <em className="text-gold italic">mood</em>?
-        </h1>
-        <p className="font-sans text-sm text-muted font-light">Speak your vibe. Get your next watch.</p>
-      </div>
+    <div className="min-h-screen bg-gradient-to-br from-white via-light-surface to-light-surface">
+      <div className="max-w-3xl mx-auto px-4 py-20">
+        {/* Hero Section */}
+        <div className="text-center mb-16 animate-fade-up">
+          <div className="flex items-center justify-center gap-2 mb-6">
+            <Sparkles className="w-8 h-8 text-google-blue animate-float" />
+            <h1 className="text-5xl md:text-6xl font-bold bg-gradient-to-r from-google-blue via-google-red to-google-green bg-clip-text text-transparent">
+              WatchMood
+            </h1>
+            <Sparkles className="w-8 h-8 text-google-green animate-float" style={{ animationDelay: '0.5s' }} />
+          </div>
+          <h2 className="text-3xl text-dark-text font-light mb-3">
+            What's your mood?
+          </h2>
+          <p className="text-light-text text-lg">AI-powered recommendations from trusted entertainment sources</p>
+        </div>
 
-      {/* Divider */}
-      <div className="w-px h-10 bg-gradient-to-b from-transparent via-gold-dim to-transparent mx-auto mb-12" />
+        {/* Search Input */}
+        <div className="mb-8 animate-fade-up" style={{ animationDelay: '0.1s' }}>
+          <div className="glass rounded-3xl p-1">
+            <div className="flex gap-2 items-start">
+              <MicButton isListening={isListening} isSupported={isSupported} onClick={toggle} />
+              <textarea
+                value={mood}
+                onChange={(e) => setMood(e.target.value)}
+                placeholder='e.g. "Something thrilling and dark, a mind-bending crime drama…"'
+                rows={2}
+                className="flex-1 bg-transparent text-dark-text placeholder-light-text font-light resize-none focus:outline-none leading-relaxed px-4 py-3"
+              />
+              <button
+                onClick={getRecommendationsHandler}
+                disabled={!mood.trim() || loading}
+                className="button-primary self-end mr-2"
+              >
+                Find
+              </button>
+            </div>
+          </div>
+          {!isSupported && (
+            <p className="text-light-text text-sm mt-2">💡 Voice not supported in this browser</p>
+          )}
+        </div>
 
-      {/* Mic + Input */}
-      <div className="flex flex-col items-center gap-6 mb-8">
-        <MicButton isListening={isListening} isSupported={isSupported} onClick={toggle} />
+        {/* Filter Bar */}
+        <div className="flex justify-center mb-12 animate-fade-up" style={{ animationDelay: '0.2s' }}>
+          <FilterBar value={filter} onChange={handleFilterChange} />
+        </div>
 
-        {!isSupported && (
-          <p className="text-xs text-muted font-mono bg-surface border border-border rounded-sm px-4 py-2">
-            Voice not supported in this browser — type below instead
-          </p>
+        {/* Loading State */}
+        {loading && (
+          <div className="flex flex-col items-center justify-center py-16 animate-fade-in">
+            <div className="glass rounded-2xl p-8 text-center">
+              <div className="flex justify-center gap-2 mb-4">
+                {[0, 1, 2].map(i => (
+                  <div
+                    key={i}
+                    className="w-3 h-3 rounded-full bg-gradient-to-r from-google-blue to-google-green animate-pulse"
+                    style={{ animationDelay: `${i * 0.2}s` }}
+                  />
+                ))}
+              </div>
+              <p className="text-light-text">Curating your picks...</p>
+            </div>
+          </div>
         )}
 
-        {/* Transcript / text box */}
-        <div className={`w-full bg-surface border rounded-sm p-4 flex gap-3 items-start transition-colors duration-300 ${
-          mood ? 'border-gold-dim' : 'border-border'
-        }`}>
-          <span className="font-mono text-[10px] text-gold-dim pt-0.5 flex-shrink-0">you</span>
-          <textarea
-            value={mood}
-            onChange={(e) => setMood(e.target.value)}
-            placeholder='e.g. "Something thrilling and dark, a mind-bending crime drama…"'
-            rows={2}
-            className="flex-1 bg-transparent text-sm text-cream placeholder-muted font-light resize-none focus:outline-none leading-relaxed"
-          />
-          <button
-            onClick={getRecommendationsHandler}
-            disabled={!mood.trim() || loading}
-            className="flex-shrink-0 bg-gold hover:bg-amber disabled:bg-border disabled:text-muted text-black font-mono text-[11px] tracking-widest uppercase px-4 py-2 rounded-sm transition-all self-end"
-          >
-            Find →
-          </button>
-        </div>
+        {/* Error State */}
+        {error && (
+          <div className="mb-8 animate-fade-in">
+            <div className="glass border-l-4 border-google-red rounded-xl p-4 bg-red-50/50">
+              <p className="text-google-red font-medium">{error}</p>
+            </div>
+          </div>
+        )}
+
+        {/* Results */}
+        {hasResult && picks.length > 0 && (
+          <div className="animate-fade-up">
+            <div className="flex items-center gap-3 mb-8">
+              <h2 className="text-3xl font-bold text-dark-text">Your picks</h2>
+              <span className="glass px-4 py-1 rounded-full text-light-text text-sm">{picks.length} results</span>
+            </div>
+
+            <div className="space-y-4">
+              {picks.map((pick, i) => (
+                <div
+                  key={`${pick.title}-${i}`}
+                  className="animate-scale-in"
+                  style={{ animationDelay: `${i * 0.1}s` }}
+                >
+                  <RecommendationCard pick={pick} index={i} />
+                </div>
+              ))}
+            </div>
+
+            <button
+              onClick={reset}
+              className="button-secondary mt-8 w-full md:w-auto"
+            >
+              Try Another Search
+            </button>
+          </div>
+        )}
       </div>
-
-      {/* Filter */}
-      <div className="flex justify-center mb-10">
-        <FilterBar value={filter} onChange={handleFilterChange} />
-      </div>
-
-      {/* Loading */}
-      {loading && (
-        <div className="flex flex-col items-center gap-4 py-12 animate-fade-in">
-          <div className="flex gap-1.5 items-center">
-            {[0,1,2,3,4].map(i => (
-              <div
-                key={i}
-                className="w-2 h-3 border border-gold-dim rounded-sm animate-film-flicker"
-                style={{ animationDelay: `${i * 0.15}s` }}
-              />
-            ))}
-          </div>
-          <p className="font-mono text-xs text-muted uppercase tracking-widest">Curating your picks…</p>
-        </div>
-      )}
-
-      {/* Error */}
-      {error && (
-        <div className="bg-red-900/10 border border-red-900/30 rounded-sm p-4 mb-6 animate-fade-in">
-          <p className="font-mono text-xs text-red-400">{error}</p>
-        </div>
-      )}
-
-      {/* Results */}
-      {hasResult && picks.length > 0 && (
-        <div className="animate-fade-up">
-          <div className="flex items-baseline gap-3 mb-5">
-            <h2 className="font-display text-2xl text-cream">Your picks</h2>
-            <span className="font-mono text-xs text-muted">{picks.length} results</span>
-          </div>
-
-          <div className="space-y-3">
-            {picks.map((pick, i) => (
-              <RecommendationCard key={`${pick.title}-${i}`} pick={pick} index={i} />
-            ))}
-          </div>
-
-          <button
-            onClick={reset}
-            className="mt-6 border border-border hover:border-gold-dim text-muted hover:text-amber font-mono text-[10px] uppercase tracking-widest px-5 py-2 rounded-sm transition-all"
-          >
-            ← Try again
-          </button>
-        </div>
-      )}
     </div>
   )
 }
