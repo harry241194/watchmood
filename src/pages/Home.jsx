@@ -16,7 +16,14 @@ export function Home({ onSave }) {
   const handleTranscript = useCallback((text) => setMood(text), [])
   const { isListening, isSupported, toggle } = useSpeech({ onTranscript: handleTranscript })
 
-  async function getRecommendations() {
+  function handleFilterChange(value) {
+    setFilter(value)
+    setPicks([])
+    setHasResult(false)
+    setError('')
+  }
+
+  async function getRecommendationsHandler() {
     if (!mood.trim()) return
     setError('')
     setLoading(true)
@@ -29,8 +36,14 @@ export function Home({ onSave }) {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ mood: mood.trim(), filter }),
       })
-      const data = await res.json()
-      if (!res.ok) throw new Error(data.error || 'Something went wrong')
+      const text = await res.text()
+      let data
+      try {
+        data = text ? JSON.parse(text) : null
+      } catch (parseError) {
+        throw new Error(`Invalid response from server: ${text}`)
+      }
+      if (!res.ok) throw new Error(data?.error || `Request failed: ${res.status}`)
       setPicks(data.picks)
       setHasResult(true)
       onSave?.(mood.trim(), data.picks)
@@ -85,7 +98,7 @@ export function Home({ onSave }) {
             className="flex-1 bg-transparent text-sm text-cream placeholder-muted font-light resize-none focus:outline-none leading-relaxed"
           />
           <button
-            onClick={getRecommendations}
+            onClick={getRecommendationsHandler}
             disabled={!mood.trim() || loading}
             className="flex-shrink-0 bg-gold hover:bg-amber disabled:bg-border disabled:text-muted text-black font-mono text-[11px] tracking-widest uppercase px-4 py-2 rounded-sm transition-all self-end"
           >
@@ -96,7 +109,7 @@ export function Home({ onSave }) {
 
       {/* Filter */}
       <div className="flex justify-center mb-10">
-        <FilterBar value={filter} onChange={setFilter} />
+        <FilterBar value={filter} onChange={handleFilterChange} />
       </div>
 
       {/* Loading */}
