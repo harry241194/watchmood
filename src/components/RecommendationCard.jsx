@@ -3,9 +3,9 @@ import { ExternalLink, Play } from 'lucide-react'
 import { fetchTrailerUrl } from '@/lib/youtube'
 
 const PLATFORM_STYLES = {
-  Netflix: 'bg-netflix/10 text-netflix border-netflix/30',
-  'Prime Video': 'bg-prime/10 text-prime border-prime/25',
-  'Apple TV+': 'bg-white/8 text-white border-white/20',
+  Netflix: 'bg-red-50 text-red-700 border-red-200',
+  'Prime Video': 'bg-blue-50 text-blue-700 border-blue-200',
+  'Apple TV+': 'bg-gray-50 text-gray-700 border-gray-200',
 }
 
 const PLATFORM_LINKS = {
@@ -35,69 +35,69 @@ export function RecommendationCard({ pick, index }) {
 
   return (
     <div
-      className="group bg-surface border border-border hover:border-gold-dim rounded-sm p-5 grid grid-cols-[auto_1fr_auto] gap-4 items-start transition-all duration-200 animate-fade-up"
-      style={{ animationDelay: `${index * 0.08}s`, animationFillMode: 'both', opacity: 0 }}
+      className="group glass rounded-xl p-6 grid grid-cols-[auto_1fr_auto] gap-4 items-start transition-all duration-200 animate-scale-in"
+      style={{ animationDelay: `${index * 0.1}s`, animationFillMode: 'both', opacity: 0 }}
     >
       {/* Index number */}
-      <span className="font-display text-2xl italic text-gold-dim leading-none pt-1 min-w-[28px]">
+      <span className="text-2xl font-bold text-google-blue leading-none pt-1 min-w-[32px]">
         {String(index + 1).padStart(2, '0')}
       </span>
 
       {/* Body */}
       <div className="min-w-0">
-        <h3 className="font-display text-lg font-bold text-cream leading-tight mb-1">{pick.title}</h3>
+        <h3 className="text-xl font-bold text-dark-text leading-tight mb-2">{pick.title}</h3>
 
-        <div className="flex items-center gap-2 flex-wrap mb-3">
-          <span className="font-mono text-[10px] text-muted uppercase tracking-widest">{pick.genre}</span>
-          <span className="text-border text-xs">·</span>
-          <span className="font-mono text-[10px] text-muted">{pick.year}</span>
-          <span className="text-border text-xs">·</span>
-          <span className={`font-mono text-[9px] uppercase tracking-wide px-1.5 py-0.5 rounded-sm border ${
-            pick.type === 'Movie' ? 'bg-white/5 text-white/50 border-white/10' : 'bg-gold/5 text-gold-dim border-gold/10'
+        <div className="flex items-center gap-3 flex-wrap mb-3">
+          <span className="text-sm text-light-text">{pick.genre}</span>
+          <span className="text-light-text">·</span>
+          <span className="text-sm text-light-text">{pick.year}</span>
+          <span className="text-light-text">·</span>
+          <span className={`text-xs font-medium px-2 py-1 rounded-full ${
+            pick.type === 'Movie' ? 'bg-google-blue/10 text-google-blue' : 'bg-google-green/10 text-google-green'
           }`}>
             {pick.type}
           </span>
         </div>
 
-        <p className="text-[13px] font-light text-muted leading-relaxed mb-2">{pick.reason}</p>
+        <p className="text-sm text-dark-text leading-relaxed mb-3">{pick.reason}</p>
 
         {pick.cast && (
-          <p className="font-mono text-[10px] text-muted/60 tracking-wide">
+          <p className="text-sm text-light-text">
             With {pick.cast}
           </p>
         )}
       </div>
 
       {/* Right column */}
-      <div className="flex flex-col items-end gap-2">
-        <span className={`font-mono text-[9px] uppercase tracking-wider px-2 py-1 rounded-sm border whitespace-nowrap ${
-          PLATFORM_STYLES[pick.platform] || 'bg-white/5 text-muted border-border'
+      <div className="flex flex-col items-end gap-3">
+        <span className={`text-xs font-medium px-3 py-1 rounded-full border whitespace-nowrap ${
+          PLATFORM_STYLES[pick.platform] || 'bg-light-surface text-dark-text border-light-border'
         }`}>
           {pick.platform}
         </span>
 
-        <div className="flex flex-col gap-1.5 items-end">
+        <div className="flex flex-col gap-2 items-end">
           {trailerUrl && (
             <a
               href={trailerUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-1 font-mono text-[10px] text-muted hover:text-amber transition-colors uppercase tracking-widest"
+              className="flex items-center gap-1 text-sm text-light-text hover:text-google-blue transition-colors"
             >
-              <Play className="w-3 h-3" />
+              <Play className="w-4 h-4" />
               Trailer
             </a>
           )}
           {trailerLoading && !trailerUrl && (
-            <span className="font-mono text-[10px] text-border uppercase tracking-widest">…</span>
+            <span className="text-sm text-light-text">…</span>
           )}
           <a
             href={platformSearch}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-1 font-mono text-[10px] text-muted hover:text-amber transition-colors uppercase tracking-widest"
+            className="flex items-center gap-1 text-sm text-light-text hover:text-google-blue transition-colors"
           >
-            <ExternalLink className="w-3 h-3" />
+            <ExternalLink className="w-4 h-4" />
             Watch
           </a>
         </div>

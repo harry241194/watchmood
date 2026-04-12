@@ -13,22 +13,23 @@ function timeAgo(dateStr) {
 export function MoodHistory({ history, onSelect, onClear }) {
   if (history.length === 0) {
     return (
-      <div className="text-center py-12">
-        <Clock className="w-8 h-8 text-border mx-auto mb-3" />
-        <p className="font-mono text-xs text-muted uppercase tracking-widest">No history yet</p>
+      <div className="text-center py-16">
+        <Clock className="w-12 h-12 text-light-text mx-auto mb-4" />
+        <p className="text-light-text">No history yet</p>
+        <p className="text-sm text-light-text mt-2">Your mood-based recommendations will appear here</p>
       </div>
     )
   }
 
   return (
-    <div className="space-y-2">
-      <div className="flex items-center justify-between mb-4">
-        <h2 className="font-display text-xl text-cream">Past moods</h2>
+    <div className="space-y-3">
+      <div className="flex items-center justify-between mb-6">
+        <h2 className="text-2xl font-bold text-dark-text">Past moods</h2>
         <button
           onClick={onClear}
-          className="flex items-center gap-1.5 font-mono text-[10px] text-muted hover:text-red-400 uppercase tracking-widest transition-colors"
+          className="flex items-center gap-2 text-light-text hover:text-google-red transition-colors px-4 py-2 rounded-full hover:bg-light-surface"
         >
-          <Trash2 className="w-3 h-3" />
+          <Trash2 className="w-4 h-4" />
           Clear all
         </button>
       </div>
@@ -37,18 +38,18 @@ export function MoodHistory({ history, onSelect, onClear }) {
         <button
           key={entry.id}
           onClick={() => onSelect(entry)}
-          className="w-full text-left bg-surface border border-border hover:border-gold-dim rounded-sm p-4 transition-all duration-200 group"
+          className="w-full text-left glass hover:bg-light-surface rounded-xl p-6 transition-all duration-200 group"
         >
           <div className="flex items-start justify-between gap-3">
-            <div className="min-w-0">
-              <p className="text-sm font-light text-cream truncate mb-1 leading-snug">
+            <div className="min-w-0 flex-1">
+              <p className="text-lg font-medium text-dark-text truncate mb-2 leading-snug">
                 "{entry.mood}"
               </p>
-              <p className="font-mono text-[10px] text-muted uppercase tracking-widest">
-                {entry.picks?.length || 0} picks · {timeAgo(entry.createdAt)}
+              <p className="text-sm text-light-text">
+                {entry.picks?.length || 0} recommendations · {timeAgo(entry.createdAt)}
               </p>
             </div>
-            <ChevronRight className="w-4 h-4 text-border group-hover:text-gold-dim transition-colors flex-shrink-0 mt-0.5" />
+            <ChevronRight className="w-5 h-5 text-light-text group-hover:text-google-blue transition-colors flex-shrink-0 mt-1" />
           </div>
         </button>
       ))}

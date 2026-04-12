@@ -6,15 +6,15 @@ const FILTERS = [
 
 export function FilterBar({ value, onChange }) {
   return (
-    <div className="flex items-center gap-1 bg-surface border border-border rounded-sm p-1">
+    <div className="flex items-center gap-1 glass-sm rounded-full p-1">
       {FILTERS.map((f) => (
         <button
           key={f.value}
           onClick={() => onChange(f.value)}
-          className={`px-4 py-1.5 text-xs font-mono tracking-widest uppercase rounded-sm transition-all duration-200
+          className={`px-6 py-2 text-sm font-medium rounded-full transition-all duration-200
             ${value === f.value
-              ? 'bg-gold text-black'
-              : 'text-muted hover:text-amber'
+              ? 'bg-google-blue text-white shadow-sm'
+              : 'text-dark-text hover:bg-light-surface'
             }`}
         >
           {f.label}

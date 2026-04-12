@@ -8,20 +8,20 @@ export function History({ history, onClear }) {
 
   if (selected) {
     return (
-      <div className="max-w-2xl mx-auto px-4 py-16 animate-fade-up">
+      <div className="max-w-3xl mx-auto px-4 py-20 animate-fade-up">
         <button
           onClick={() => setSelected(null)}
-          className="flex items-center gap-2 font-mono text-[10px] text-muted hover:text-amber uppercase tracking-widest mb-10 transition-colors"
+          className="flex items-center gap-2 text-light-text hover:text-dark-text transition-colors mb-10"
         >
-          <ArrowLeft className="w-3 h-3" /> Back to history
+          <ArrowLeft className="w-4 h-4" /> Back to history
         </button>
 
         <div className="mb-8">
-          <p className="font-mono text-[10px] text-gold-dim uppercase tracking-widest mb-2">Mood</p>
-          <p className="font-display text-2xl text-cream italic">"{selected.mood}"</p>
+          <p className="text-sm text-light-text uppercase tracking-widest mb-2">Mood</p>
+          <p className="text-3xl text-dark-text font-bold italic">"{selected.mood}"</p>
         </div>
 
-        <div className="space-y-3">
+        <div className="space-y-4">
           {selected.picks?.map((pick, i) => (
             <RecommendationCard key={`${pick.title}-${i}`} pick={pick} index={i} />
           ))}
@@ -31,10 +31,10 @@ export function History({ history, onClear }) {
   }
 
   return (
-    <div className="max-w-2xl mx-auto px-4 py-16">
-      <div className="mb-10 animate-fade-up">
-        <p className="font-mono text-xs text-gold tracking-[0.4em] uppercase mb-3">WatchMood</p>
-        <h1 className="font-display text-4xl text-cream">Your history</h1>
+    <div className="max-w-3xl mx-auto px-4 py-20">
+      <div className="mb-12 animate-fade-up">
+        <h1 className="text-4xl font-bold text-dark-text mb-2">Your history</h1>
+        <p className="text-light-text">All your mood-based recommendations in one place</p>
       </div>
       <MoodHistory history={history} onSelect={setSelected} onClear={onClear} />
     </div>
